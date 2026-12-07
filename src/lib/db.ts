@@ -50,6 +50,7 @@ export type Solicitud = {
   referencia: string; // dirección / punto de referencia para ir a domicilio
   franjas: string[];
   sesionesSemana: number;
+  ninos?: number; // niños que reciben la clase juntos (marca la tarifa mensual)
   objetivo: string;
   profesorId?: string;
   notaAdmin?: string;

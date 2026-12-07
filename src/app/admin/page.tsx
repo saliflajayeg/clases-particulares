@@ -4,7 +4,7 @@ import { asignarProfesor, estadoProfesor, estadoSolicitud, loginAdmin, logoutAdm
 import { LoginForm } from "@/components/LoginForm";
 import { read, type Profesor, type Solicitud } from "@/lib/db";
 import { getSession } from "@/lib/session";
-import { cursoNombre, fcfa, ramaNombre } from "@/lib/constants";
+import { cursoNombre, xaf, ramaNombre, tarifaDe } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Administración", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -77,7 +77,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                     </div>
                     <h3 className="mt-2 text-lg font-bold">{s.materias.join(", ")} — {cursoNombre(s.curso)}{s.rama && ` (${ramaNombre(s.rama)})`}</h3>
                     <p className="text-sm text-muted">
-                      🏠 {s.ciudad}{s.barrio && `, ${s.barrio}`}{s.referencia && ` (${s.referencia})`} · {s.sesionesSemana}/semana · {s.franjas.join(", ") || "horario libre"}
+                      🏠 {s.ciudad}{s.barrio && `, ${s.barrio}`}{s.referencia && ` (${s.referencia})`} · {s.sesionesSemana}/semana · {s.ninos ?? 1} {(s.ninos ?? 1) === 1 ? "niño" : "niños"} ({xaf(tarifaDe(s.ninos ?? 1) ?? 0)}/mes) · {s.franjas.join(", ") || "horario libre"}
                     </p>
                   </div>
                   <div className="text-right text-sm">
@@ -97,7 +97,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                         <option value="">— Sin asignar —</option>
                         {candidatos.map((p) => (
                           <option key={p.id} value={p.id}>
-                            {p.nombre} · {p.ciudad} · {cubre(p)}/{s.materias.length} asig.{p.tarifa ? ` · ${fcfa(p.tarifa)}/h` : ""}
+                            {p.nombre} · {p.ciudad} · {cubre(p)}/{s.materias.length} asig.{p.tarifa ? ` · ${xaf(p.tarifa)}/h` : ""}
                           </option>
                         ))}
                       </select>
@@ -145,7 +145,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                 <div className="flex-1">
                   <b>{p.nombre}</b> <span className={`ml-2 rounded-full px-2.5 py-0.5 text-xs font-bold ${PRO_COLOR[p.estado]}`}>{p.estado}</span>
                   <p className="text-sm text-muted">
-                    {p.materias.map((m) => m.materia).join(", ")} · {p.ciudad} · {p.experienciaAnios} años exp. {p.tarifa ? `· ${fcfa(p.tarifa)}/h` : ""}
+                    {p.materias.map((m) => m.materia).join(", ")} · {p.ciudad} · {p.experienciaAnios} años exp. {p.tarifa ? `· ${xaf(p.tarifa)}/h` : ""}
                   </p>
                 </div>
                 <span className="text-xs text-muted">{fecha(p.creado)}</span>

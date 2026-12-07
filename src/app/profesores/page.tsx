@@ -15,7 +15,7 @@ const VENTAJAS = [
 const REQUISITOS = [
   "Currículum actualizado (PDF o foto)",
   "Títulos y certificados de las asignaturas que quieres impartir",
-  "Para cada asignatura: los cursos (de 1º de ESBA a 2º de Bachillerato), el título que te acredita y por qué la enseñas",
+  "Para cada asignatura: los cursos (de Preescolar a 2º de Bachillerato), el título que te acredita y por qué la enseñas",
   "Teléfono con WhatsApp y poder desplazarte a casa de los alumnos",
 ];
 

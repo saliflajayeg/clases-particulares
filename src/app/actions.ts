@@ -31,6 +31,7 @@ export async function crearSolicitud(_: FormState, f: FormData): Promise<FormSta
     referencia: s(f, "referencia"),
     franjas: f.getAll("franjas").map(String),
     sesionesSemana: Number(s(f, "sesiones")) || 2,
+    ninos: Number(s(f, "ninos")) || 1,
     objetivo: s(f, "objetivo"),
   };
   if (!sol.nombre || sol.telefono.length < 6) return { error: "Escribe tu nombre y un teléfono / WhatsApp válido." };

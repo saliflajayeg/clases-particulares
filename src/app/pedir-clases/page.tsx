@@ -26,7 +26,7 @@ export default function Page() {
             <p>🔁 Cambio de profesor sin coste</p>
             <p>💬 Seguimiento mensual por WhatsApp</p>
             <p>🏠 El profesor va a vuestra casa</p>
-            <p>💵 Pago mensual en FCFA, sin adelantos</p>
+            <p>💵 Desde 35.000 XAF al mes</p>
           </div>
         </div>
       </aside>

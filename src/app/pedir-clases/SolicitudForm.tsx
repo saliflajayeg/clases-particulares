@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { crearSolicitud } from "../actions";
 import { Bloque } from "@/components/Bloque";
-import { CIUDADES, CURSOS, DEMO, FRANJAS, RAMAS, TRONCALES, WHATSAPP, asignaturasDe, cursoNombre, esBach, ramaNombre } from "@/lib/constants";
+import { CIUDADES, CURSOS, DEMO, FRANJAS, RAMAS, TRONCALES, WHATSAPP, asignaturasDe, cursoNombre, esBach, ramaNombre, TARIFAS, tarifaDe, xaf } from "@/lib/constants";
 
 export function SolicitudForm() {
   const params = useSearchParams();
@@ -15,6 +15,7 @@ export function SolicitudForm() {
   const [resumen, setResumen] = useState("");
   const [curso, setCurso] = useState(CURSOS.some((c) => c.id === cursoInicial) ? cursoInicial! : "");
   const [rama, setRama] = useState("");
+  const [ninos, setNinos] = useState(1);
   const [marcadas, setMarcadas] = useState<string[]>(asignaturaInicial ? [asignaturaInicial] : []);
 
   const bach = esBach(curso);
@@ -64,6 +65,7 @@ export function SolicitudForm() {
             v("alumno") && `Alumno: ${v("alumno")}`,
             `Curso: ${cursoNombre(v("curso"))}${ramaNombre(v("rama")) ? ` — ${ramaNombre(v("rama"))}` : ""}`,
             `Asignaturas: ${fd.getAll("materias").join(", ")}`,
+            `Niños: ${v("ninos")} (${xaf(tarifaDe(Number(v("ninos"))) ?? 0)} al mes)`,
             `Domicilio: ${v("ciudad")}, ${v("barrio")}${v("referencia") ? ` (${v("referencia")})` : ""}`,
             `Clases por semana: ${v("sesiones")}${fd.getAll("franjas").length ? ` · ${fd.getAll("franjas").join(", ")}` : ""}`,
             v("objetivo") && `Objetivo: ${v("objetivo")}`,
@@ -88,7 +90,7 @@ export function SolicitudForm() {
         </div>
       </Bloque>
 
-      <Bloque n="2" titulo="Curso y asignaturas" sub="Según el Plan de Estudios Nacional de ESBA y Bachillerato.">
+      <Bloque n="2" titulo="Curso y asignaturas" sub="De Preescolar a Bachillerato. En ESBA y Bachillerato, según el Plan de Estudios Nacional.">
         <div>
           <label className="label">¿En qué curso está el alumno? *</label>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -148,6 +150,21 @@ export function SolicitudForm() {
         ) : (
           <p className="rounded-xl bg-sand px-4 py-3 text-sm text-muted">👆 Elige el curso para ver sus asignaturas.</p>
         )}
+
+        <div>
+          <label className="label">¿Cuántos niños recibirán la clase en la misma casa?</label>
+          <div className="flex flex-wrap gap-2">
+            {TARIFAS.map((t) => (
+              <label key={t.ninos} className="chip">
+                <input type="radio" name="ninos" value={t.ninos} checked={ninos === t.ninos} onChange={() => setNinos(t.ninos)} className="sr-only" />
+                {t.ninos} {t.ninos === 1 ? "niño" : "niños"}
+              </label>
+            ))}
+          </div>
+          <p className="mt-2 text-sm text-muted">
+            Tarifa: <b className="text-ink">{xaf(tarifaDe(ninos) ?? 0)} al mes</b>. Pueden ser hermanos, primos o vecinos.
+          </p>
+        </div>
 
         <div className="grid gap-4 sm:grid-cols-[1fr_200px]">
           <div>

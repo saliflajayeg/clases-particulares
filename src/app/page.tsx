@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Buscador } from "@/components/Buscador";
-import { CATALOGO, CIUDADES, CURSOS, PRECIOS, RAMAS, TRONCALES, asignaturasDe, fcfa } from "@/lib/constants";
+import { CATALOGO, CIUDADES, CURSOS, RAMAS, TARIFAS, TRONCALES, asignaturasDe, xaf } from "@/lib/constants";
 
 const N_ASIGNATURAS = CATALOGO.reduce((n, a) => n + a.asignaturas.length, 0);
 
@@ -20,8 +20,9 @@ const TESTIMONIOS = [
 const FAQ = [
   ["¿Cómo sé que los profesores son de confianza?", "Todos envían su currículum, títulos y certificados. Revisamos cada documento, hacemos una entrevista y solo entonces el profesor puede recibir alumnos."],
   ["¿Dónde se dan las clases?", "En vuestra casa. El profesor se desplaza a domicilio en Malabo, Bata y el resto de ciudades del país."],
-  ["¿Qué cursos y asignaturas cubrís?", "De 1º de ESBA a 2º de Bachillerato, todas las asignaturas del Plan de Estudios Nacional, incluidas las específicas de cada rama de Bachillerato."],
-  ["¿Cómo se paga?", "Pagas mensualmente en FCFA, por transferencia bancaria o en efectivo. Sin pagos por adelantado antes de la primera clase."],
+  ["¿Qué cursos y asignaturas cubrís?", "Todos los niveles: Preescolar, Primaria, ESBA y Bachillerato. En ESBA y Bachillerato, todas las asignaturas del Plan de Estudios Nacional, incluidas las específicas de cada rama."],
+  ["¿Cuánto cuesta?", "Se paga al mes según cuántos niños reciben la clase juntos en la misma casa: 35.000 XAF por 1 niño, 60.000 por 2, 70.000 por 3, 80.000 por 4 y 130.000 por 5."],
+  ["¿Cómo se paga?", "Pagas al mes en XAF, por transferencia bancaria o en efectivo. Sin pagos por adelantado antes de la primera clase."],
   ["¿Y si el profesor no nos convence?", "Nos escribes y te asignamos otro profesor sin coste adicional."],
 ];
 
@@ -33,21 +34,21 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 md:grid-cols-[1.05fr_1fr] md:pt-16">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-verde-soft px-3.5 py-1.5 text-sm font-semibold text-verde">
-              <span className="h-2 w-2 rounded-full bg-verde" /> Clases a domicilio · ESBA y Bachillerato
+              <span className="h-2 w-2 rounded-full bg-verde" /> Clases a domicilio · todos los niveles
             </span>
             <h1 className="mt-5 font-display text-[42px] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
               Clases particulares que <span className="text-sol">sí</span> mejoran las notas.
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-              Profesores verificados que van a vuestra casa, en Malabo, Bata y toda Guinea Ecuatorial. De 1º de ESBA a 2º
-              de Bachillerato, todas las asignaturas del plan de estudios.
+              Profesores verificados que van a vuestra casa, en Malabo, Bata y toda Guinea Ecuatorial. De Preescolar a
+              Bachillerato, todas las asignaturas.
             </p>
             <Buscador />
             <p className="mt-3 text-sm text-muted">
               ¿Eres profesor? <Link href="/profesores" className="font-semibold text-verde hover:underline">Trabaja con nosotros →</Link>
             </p>
             <div className="mt-9 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted">
-              <span><b className="text-xl text-ink">6</b> cursos</span>
+              <span><b className="text-xl text-ink">{CURSOS.length}</b> niveles y cursos</span>
               <span><b className="text-xl text-ink">{N_ASIGNATURAS}</b> asignaturas</span>
               <span><b className="text-xl text-ink">100%</b> a domicilio</span>
             </div>
@@ -100,13 +101,29 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-verde">Plan de Estudios Nacional</p>
+              <p className="text-sm font-semibold uppercase tracking-widest text-verde">Niveles y asignaturas</p>
               <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight">Elige el curso y la asignatura</h2>
             </div>
             <p className="max-w-sm text-muted">Toca una asignatura para pedir un profesor que la imparta en ese curso.</p>
           </div>
 
-          <h3 className="mt-10 text-lg font-bold">Educación Secundaria Básica (ESBA)</h3>
+          <h3 className="mt-10 text-lg font-bold">Preescolar y Primaria</h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {CURSOS.filter((c) => c.ciclo === "Preescolar y Primaria").map((c) => (
+              <div key={c.id} className="card p-5">
+                <Link href={`/pedir-clases?curso=${c.id}`} className="font-display text-2xl font-semibold hover:text-verde">{c.nombre}</Link>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {asignaturasDe(c.id).map((a) => (
+                    <li key={a}>
+                      <Link href={`/pedir-clases?curso=${c.id}&asignatura=${encodeURIComponent(a)}`} className="inline-block rounded-full bg-sand px-3 py-1 text-sm hover:bg-verde-soft hover:text-verde">{a}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="mt-12 text-lg font-bold">Educación Secundaria Básica (ESBA)</h3>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {CURSOS.filter((c) => c.ciclo === "ESBA").map((c) => (
               <div key={c.id} className="card p-5">
@@ -154,23 +171,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PRECIOS */}
+      {/* TARIFAS */}
       <section id="precios" className="scroll-mt-20 bg-ink py-20 text-white">
         <div className="mx-auto max-w-6xl px-4">
-          <p className="text-sm font-semibold uppercase tracking-widest text-sol">Precios claros</p>
-          <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight">Pagas por hora de clase, en FCFA</h2>
-          <p className="mt-3 max-w-xl text-white/70">Precios orientativos por hora de clase. Clase en vuestra casa, desplazamiento del profesor incluido. Te confirmamos el precio final antes de empezar.</p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {PRECIOS.map((p, i) => (
-              <div key={p.nivel} className={`rounded-3xl p-6 ${i === PRECIOS.length - 1 ? "bg-verde" : "bg-white/5 ring-1 ring-white/10"}`}>
-                <p className="font-semibold">{p.nivel}</p>
-                <p className="mt-4 text-sm text-white/60">desde</p>
-                <p className="font-display text-3xl font-semibold">{fcfa(p.desde)}</p>
-                <p className="text-sm text-white/60">por hora</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-sol">Tarifas</p>
+          <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight">Un precio al mes, según cuántos niños</h2>
+          <p className="mt-3 max-w-2xl text-white/70">
+            Mismo precio para todos los niveles, de Preescolar a Bachillerato. El profesor va a la casa y da la clase a todos los niños juntos:
+            pueden ser hermanos, primos o vecinos.
+          </p>
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {TARIFAS.map((t) => (
+              <div key={t.ninos} className={`rounded-3xl p-6 ${t.ninos === 1 ? "bg-verde" : "bg-white/5 ring-1 ring-white/10"}`}>
+                <p className="text-lg font-bold">{t.ninos} {t.ninos === 1 ? "niño" : "niños"}</p>
+                <p className="mt-4 font-display text-[28px] font-bold leading-none">{xaf(t.mes)}</p>
+                <p className="mt-1 text-sm text-white/60">al mes</p>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-sm text-white/60">💡 Packs mensuales con descuento para 2 o más clases por semana, o para hermanos.</p>
+          <Link href="/pedir-clases" className="btn mt-8 bg-sol text-white hover:brightness-110">Solicitar clases</Link>
         </div>
       </section>
 

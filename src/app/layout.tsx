@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://clases.mercadosemu.com"),
   title: { default: "Clases Particulares GE — Apoyo escolar a domicilio en Guinea Ecuatorial", template: "%s · Clases Particulares GE" },
   description:
-    "Encuentra profesores particulares verificados en Malabo, Bata y todo Guinea Ecuatorial. Clases a domicilio de 1º de ESBA a 2º de Bachillerato: Matemáticas, Física y Química, Francés, Inglés y todas las asignaturas del plan de estudios.",
+    "Encuentra profesores particulares verificados en Malabo, Bata y todo Guinea Ecuatorial. Clases a domicilio para todos los niveles, de Preescolar a Bachillerato: Matemáticas, Física y Química, Francés, Inglés y todas las asignaturas del plan de estudios.",
   openGraph: { locale: "es_GQ", siteName: "Clases Particulares GE", images: [{ url: "/img/banner.jpg", width: 1600, height: 595, alt: "Clases Particulares GE — apoyo escolar a domicilio" }] },
 };
 

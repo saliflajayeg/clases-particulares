@@ -74,7 +74,7 @@ export function RegistroForm() {
       <Bloque
         n="2"
         titulo="¿Qué asignaturas y cursos puedes impartir?"
-        sub="Plan de Estudios Nacional, de 1º de ESBA a 2º de Bachillerato. Marca solo los cursos para los que tienes formación o título."
+        sub="De Preescolar a 2º de Bachillerato (ESBA y Bachillerato según el Plan de Estudios Nacional). Marca solo los cursos para los que tienes formación o título."
       >
         <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
           {CATALOGO.map((area) => {
@@ -174,7 +174,7 @@ export function RegistroForm() {
           </div>
         </div>
         <div className="max-w-xs">
-          <label className="label">Tarifa deseada por hora (FCFA)</label>
+          <label className="label">Tarifa deseada por hora (XAF)</label>
           <input name="tarifa" type="number" min={0} step={500} className="field" placeholder="Ej. 4500" />
         </div>
       </Bloque>

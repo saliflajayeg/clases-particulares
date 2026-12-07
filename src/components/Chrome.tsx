@@ -38,7 +38,7 @@ export function Footer() {
           <Logo claro />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
             Clases particulares con profesores verificados en Malabo, Bata y todo el país. Clases a domicilio
-            de 1º de ESBA a 2º de Bachillerato.
+            de Preescolar a Bachillerato.
           </p>
         </div>
         <div className="text-sm">
