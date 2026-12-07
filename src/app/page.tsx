@@ -88,9 +88,9 @@ export default function Home() {
               <Link href="/pedir-clases" className="btn btn-verde">Empezar ahora</Link>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <Image src="/img/familia.jpg" alt="Madre e hija buscando profesor particular desde el móvil" width={1168} height={880} sizes="(min-width: 768px) 55vw, 100vw" className="col-span-2 aspect-[16/10] w-full rounded-3xl object-cover" />
+              <Image src="/img/domicilio.jpg" alt="Profesor dando clase a domicilio a una alumna en su casa" width={1168} height={880} sizes="(min-width: 768px) 55vw, 100vw" className="col-span-2 aspect-[16/10] w-full rounded-3xl object-cover object-[center_35%]" />
               <Image src="/img/quimica.jpg" alt="Alumna estudiando Química con su profesor" width={1168} height={880} sizes="(min-width: 768px) 28vw, 50vw" className="aspect-square w-full rounded-3xl object-cover" />
-              <Image src="/img/domicilio.jpg" alt="Profesor dando clase a domicilio a una alumna en su casa" width={1168} height={880} sizes="(min-width: 768px) 28vw, 50vw" className="aspect-square w-full rounded-3xl object-cover" />
+              <Image src="/img/profe-hombre.jpg" alt="Profesor con sus libros en un colegio de Bata" width={896} height={1120} sizes="(min-width: 768px) 28vw, 50vw" className="aspect-square w-full rounded-3xl object-cover object-top" />
             </div>
           </div>
         </div>
