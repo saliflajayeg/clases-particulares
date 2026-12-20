@@ -61,6 +61,16 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/50">
         © {new Date().getFullYear()} Clases Particulares GE · Hecho en Guinea Ecuatorial 🇬🇶
+        <a
+          href="https://alfanube.mercadosemu.com/?ref=clases"
+          target="_blank"
+          rel="noopener"
+          className="alfa-firma mx-auto mt-4 flex w-fit items-center gap-2 text-white/60 hover:text-white/90"
+        >
+          Desarrollado por
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/alfanube.svg" alt="Alfa Nube" width={94} height={16} className="block h-4 w-auto" />
+        </a>
       </div>
     </footer>
   );
